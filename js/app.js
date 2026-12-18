@@ -28,16 +28,12 @@
 
   // Build task/QA tool URLs for a given region
   function taskLinks(lat, lon, zoom, name) {
-    // Build a bounding box around the point, scaled to zoom level
-    const delta = 0.05 * Math.pow(2, 12 - zoom);
-    const west = (lon - delta).toFixed(4);
-    const south = (lat - delta).toFixed(4);
-    const east = (lon + delta).toFixed(4);
-    const north = (lat + delta).toFixed(4);
-    // MapRoulette needs %2C-encoded commas to avoid queryString array parsing
-    const bbox = `${west}%2C${south}%2C${east}%2C${north}`;
+    // MapRoulette's Explore Challenges map (the site root) reads a MapLibre
+    // camera hash: #zoom/lat/lon. Zoom out 3 levels from the editor zoom so
+    // challenges around the settlement are visible, not just the town itself.
+    const mrZoom = Math.max(zoom - 2, 2);
     return {
-      maproulette: `https://maproulette.org/browse/challenges?challengeSearch=${bbox}`,
+      maproulette: `https://maproulette.org/#${mrZoom}/${lat}/${lon}`,
       osmose: `https://osmose.openstreetmap.fr/en/map/#zoom=7&lat=${lat}&lon=${lon}`,
       hottm: `https://tasks.hotosm.org/explore?text=${encodeURIComponent(name)}`,
     };

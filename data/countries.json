@@ -1870,5 +1870,11 @@
     "zoom": 12,
     "matchByNameOnly": true,
     "skip": true
+  },
+  {
+    "name": "Unknown",
+    "hdycName": "unknown",
+    "matchByNameOnly": true,
+    "flagCode": "unknown"
   }
 ]

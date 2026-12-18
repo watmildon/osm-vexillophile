@@ -29,7 +29,7 @@
   // Build task/QA tool URLs for a given region
   function taskLinks(lat, lon, zoom, name) {
     // MapRoulette's Explore Challenges map (the site root) reads a MapLibre
-    // camera hash: #zoom/lat/lon. Zoom out 3 levels from the editor zoom so
+    // camera hash: #zoom/lat/lon. Zoom out 2 levels from the editor zoom so
     // challenges around the settlement are visible, not just the town itself.
     const mrZoom = Math.max(zoom - 2, 2);
     return {

@@ -14,7 +14,7 @@
 
 Each missing flag has links to get you started:
 
-* **Start editing** in iD, Rapid, or JOSM. For JOSM.
+* **Start editing** in iD, Rapid, or JOSM.
 * **Find something to fix or map** on MapRoulette, Osmose, or the HOT Tasking Manager.
 
 Is a flag missing or a link going to the wrong place? [Open an issue](https://github.com/watmildon/osm-vexillophile/issues).
